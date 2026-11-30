@@ -1,30 +1,33 @@
 package algoritmos;
 
 import java.util.Arrays;
-
 import src_grafo.Aresta;
 import src_grafo.Grafo;
 
 public class BellmanFord {
     public static double[] calcular(Grafo grafo, int fonte) {
-        double[] dist = new double[grafo.numeroVertices()];
+        int n = grafo.numeroVertices();
+        double[] dist = new double[n];
         Arrays.fill(dist, Double.POSITIVE_INFINITY);
         dist[fonte] = 0;
-        for (int i = 1; i < grafo.numeroVertices(); i++) {
+        // Uma melhora na enesima rodada indica um ciclo negativo alcancavel.
+        for (int rodada = 1; rodada <= n; rodada++) {
             boolean mudou = false;
-            for (Aresta e : grafo.arestas()) {
-                double candidato = dist[e.getU().getId()] + e.getPeso();
-                if (candidato < dist[e.getV().getId()]) {
-                    dist[e.getV().getId()] = candidato;
-                    mudou = true;
+            for (int u = 0; u < n; u++) {
+                if (dist[u] == Double.POSITIVE_INFINITY) continue;
+                for (Aresta aresta : grafo.adjacentes(u)) {
+                    int v = aresta.getU().getId() == u ? aresta.getV().getId() : aresta.getU().getId();
+                    double candidato = dist[u] + aresta.getPeso();
+                    if (candidato < dist[v]) {
+                        if (rodada == n) {
+                            throw new IllegalArgumentException("Ciclo negativo alcancavel pela origem.");
+                        }
+                        dist[v] = candidato;
+                        mudou = true;
+                    }
                 }
             }
             if (!mudou) break;
-        }
-        for (Aresta e : grafo.arestas()) {
-            if (dist[e.getU().getId()] + e.getPeso() < dist[e.getV().getId()]) {
-                throw new IllegalArgumentException("Ciclo negativo alcancavel pela origem.");
-            }
         }
         return dist;
     }

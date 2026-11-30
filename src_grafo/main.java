@@ -139,24 +139,30 @@ public class main {
                         System.out.println("Vertice de origem (1 a " + grafo.numeroVertices() + "):");
                         int fonte = Integer.parseInt(entrada.nextLine().trim());
                         if (fonte < 1 || fonte > grafo.numeroVertices()) throw new IllegalArgumentException("Origem invalida.");
+                        long inicio, nanos;
                         if (opcao.equals("2")) {
-                            double[] distancias = BellmanFord.calcular(grafo, fonte - 1);
+                            Medicao resultado = medirBellmanFord(grafo, fonte - 1);
+                            nanos = resultado.nanos();
+                            double[] distancias = resultado.distancias();
                             System.out.println("Distancias: " + Arrays.toString(distancias));
                         }
                         else if (opcao.equals("3") || opcao.equals("4")) {
+                            inicio = System.nanoTime();
                             List<Integer> ordem = opcao.equals("4")
                                     ? BFS.buscar(grafo, fonte - 1) : DFS.buscar(grafo, fonte - 1);
+                            nanos = System.nanoTime() - inicio;
                             System.out.println("Ordem de visita: " + ordem.stream().map(v -> v + 1).toList());
-                            continue;
                         }
                         else if (opcao.equals("5")) {
-                             List<Integer> ordem = OrdenacaoTopologica.ordenar(grafo);
+                            inicio = System.nanoTime();
+                            List<Integer> ordem = OrdenacaoTopologica.ordenar(grafo);
+                            nanos = System.nanoTime() - inicio;
                             System.out.println("Ordem topologica: " + ordem.stream().map(v -> v + 1).toList());
                         }
                         else if (opcao.equals("6")) {
-                            Dijkstra dijkstra = new Dijkstra();
-                            dijkstra.executarDijkstra(grafo, fonte - 1);
-                            System.out.println("Dijkstra: " + Arrays.toString(dijkstra.getDistancias()));
+                            Medicao resultado = medirDijkstra(grafo, fonte - 1);
+                            nanos = resultado.nanos();
+                            System.out.println("Dijkstra: " + Arrays.toString(resultado.distancias()));
                         } else if (opcao.equals("7")) {
                             int n = grafo.numeroVertices();
                             double[][] pesos = new double[n][n];
@@ -168,29 +174,33 @@ public class main {
                                 pesos[u][u] = Math.min(0, pesos[u][u]);
                             }
                             FloydWarshall floyd = new FloydWarshall();
+                            inicio = System.nanoTime();
                             floyd.executarFloydWarshall(pesos, n);
+                            nanos = System.nanoTime() - inicio;
                             for (double[] linha : floyd.getMatrizDistancias()) {
                                 System.out.println(Arrays.toString(linha));
                             }
                         } else if (opcao.equals("8")) {
                             int sorvedouro = grafo.numeroVertices() - 1;
                             if (fonte - 1 == sorvedouro) throw new IllegalArgumentException("Fonte e sorvedouro devem ser distintos.");
+                            inicio = System.nanoTime();
                             double fluxo = FordFulkerson.calcular(grafo, fonte - 1, sorvedouro);
+                            nanos = System.nanoTime() - inicio;
                             System.out.println("Fluxo maximo: " + fluxo);
                         } else if (opcao.equals("9")) {
+                            inicio = System.nanoTime();
                             Kruskal.ResultadoKruskal resultado = Kruskal.executar(grafo);
+                            nanos = System.nanoTime() - inicio;
                             System.out.println("Kruskal: " + resultado.getArvore());
                             System.out.println("Custo total: " + resultado.getCustoTotal());
-                        } else if (opcao.equals("10")) {
+                        } else { // Prim
                             Prim prim = new Prim();
+                            inicio = System.nanoTime();
                             prim.executarPrim(grafo, fonte - 1);
+                            nanos = System.nanoTime() - inicio;
                             System.out.println("Prim (pesos de ligacao): " + Arrays.toString(prim.getChaves()));
                         }
-                        Medicao resultado = medirBellmanFord(grafo, fonte - 1);
-                        for (int i = 0; i < grafo.numeroVertices(); i++) {
-                            System.out.println("Para " + (i + 1) + ": " + resultado.distancias()[i]);
-                        }
-                        System.out.println("Tempo: " + resultado.nanos() + " ns");
+                        System.out.println("Tempo: " + nanos + " ns");
                     }
                     case "11" -> {
                         System.out.println("Pasta dos 15 arquivos .gr (Enter para grafos_samples):");
