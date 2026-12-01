@@ -6,6 +6,10 @@ import java.util.*;
 
 class LeitorGr {
     static Grafo ler(Path arquivo, boolean matriz) throws IOException {
+        return ler(arquivo, matriz, TipoGrafo.DIRECIONADO);
+    }
+
+    static Grafo ler(Path arquivo, boolean matriz, TipoGrafo tipo) throws IOException {
         Grafo grafo = null;
         record Par(int origem, int destino) {}
         Map<Par, Double> pesos = new LinkedHashMap<>();
@@ -24,8 +28,8 @@ class LeitorGr {
                     vertices = Integer.parseInt(campos[2]);
                     esperadas = Integer.parseInt(campos[3]);
                     if (vertices < 1 || esperadas < 0) throw new IllegalArgumentException();
-                    grafo = matriz ? new MatrizAdjacencia(vertices, TipoGrafo.DIRECIONADO)
-                            : new ListaAdjacencia(vertices, TipoGrafo.DIRECIONADO);
+                    grafo = matriz ? new MatrizAdjacencia(vertices, tipo)
+                            : new ListaAdjacencia(vertices, tipo);
                 } else if (campos[0].equals("a") && grafo != null && lidas < esperadas) {
                     int origem = Integer.parseInt(campos[1]);
                     int destino = Integer.parseInt(campos[2]);

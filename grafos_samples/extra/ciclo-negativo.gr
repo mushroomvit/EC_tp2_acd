@@ -1,0 +1,9 @@
+c Grafo direcionado com ciclo negativo alcancavel pela origem
+p sp 5 7
+a 1 2 2
+a 1 3 4
+a 2 3 -3
+a 2 4 1
+a 3 5 2
+a 4 2 -2
+a 5 4 3

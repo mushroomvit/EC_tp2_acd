@@ -3,6 +3,7 @@ package algoritmos;
 import java.util.PriorityQueue;
 import src_grafo.Grafo;
 import src_grafo.Aresta;
+import src_grafo.TipoGrafo;
 
 public class Prim {
 
@@ -10,6 +11,12 @@ public class Prim {
     private int[] pi;
 
     public void executarPrim(Grafo grafo, int raiz) {
+        if (grafo.tipo() != TipoGrafo.NAO_DIRECIONADO) {
+            throw new IllegalArgumentException("Prim exige um grafo nao direcionado.");
+        }
+        if (raiz < 0 || raiz >= grafo.numeroVertices()) {
+            throw new IllegalArgumentException("Raiz invalida.");
+        }
         int n = grafo.numeroVertices();
         chave = new double[n];
         pi = new int[n];
@@ -55,6 +62,12 @@ public class Prim {
                     // substitui a operação DIMINUI-CHAVE inserindo a nova chave atualizada na fila
                     Q.add(new NoVertice(v, chave[v]));
                 }
+            }
+        }
+
+        for (int i = 0; i < n; i++) {
+            if (!naArvore[i]) {
+                throw new IllegalArgumentException("O grafo nao e conexo; nao existe AGM.");
             }
         }
     }

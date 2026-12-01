@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.List;
 
 import src_grafo.Aresta;
+import src_grafo.TipoGrafo;
 import src_grafo.Grafo;
 
 // estrutura de conjuntos disjuntos (Union-Find)
@@ -56,6 +57,9 @@ class UnionFind {
 public class Kruskal {
 
     public static ResultadoKruskal executar(Grafo grafo) {
+        if (grafo.tipo() != TipoGrafo.NAO_DIRECIONADO) {
+            throw new IllegalArgumentException("Kruskal exige um grafo nao direcionado.");
+        }
         List<Aresta> todasArestas = new ArrayList<>();
 
         // extrai todas as arestas utilizando a interface base do grafo
@@ -89,6 +93,9 @@ public class Kruskal {
             }
         }
 
+        if (arvoreGeradora.size() != grafo.numeroVertices() - 1) {
+            throw new IllegalArgumentException("O grafo nao e conexo; nao existe AGM.");
+        }
         return new ResultadoKruskal(arvoreGeradora, custoTotal);
     }
 

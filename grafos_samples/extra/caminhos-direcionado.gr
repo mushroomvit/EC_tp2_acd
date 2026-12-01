@@ -1,0 +1,11 @@
+c Grafo direcionado com pesos positivos
+p sp 6 9
+a 1 2 7
+a 1 3 2
+a 2 4 1
+a 3 2 3
+a 3 5 5
+a 4 6 4
+a 5 4 2
+a 5 6 8
+a 6 1 1

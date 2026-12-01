@@ -27,6 +27,9 @@ public class Dijkstra {
     private int[] pi;
 
     public void executarDijkstra(Grafo grafo, int origem) {
+        if (origem < 0 || origem >= grafo.numeroVertices()) {
+            throw new IllegalArgumentException("Origem invalida.");
+        }
         if (grafo.arestas().stream().anyMatch(a -> a.getPeso() < 0)) {
             throw new IllegalArgumentException("Dijkstra exige pesos nao negativos.");
         }

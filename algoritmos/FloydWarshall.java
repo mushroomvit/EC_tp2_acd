@@ -37,6 +37,12 @@ public class FloydWarshall {
                 }
             }
         }
+
+        for (int i = 0; i < n; i++) {
+            if (D[i][i] < 0) {
+                throw new IllegalArgumentException("O grafo contem ciclo negativo.");
+            }
+        }
     }
 
     // função para imprimir o caminho mínimo
